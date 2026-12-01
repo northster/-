@@ -110,7 +110,7 @@ static void header_update(Layer *layer, GContext *ctx) {
   for (int i = 0; i < 5; i++) {
     GRect cell = GRect(cells_x + i * 5, y - 1, 4, 7);
     fill(ctx, cell, i < filled ? th->fg : th->muted);
-    if (i >= filled) fill(ctx, grect_inset(cell, GEdgeInsets(1)), GColorWhite);
+    if (i >= filled) fill(ctx, grect_inset(cell, GEdgeInsets(1)), PBL_IF_COLOR_ELSE(GColorWhite, th->bg));
   }
   char buf[8];
   snprintf(buf, sizeof(buf), g_battery.is_charging ? "+%d%%" : "%d%%", pct);
@@ -256,6 +256,15 @@ static void steps_update(Layer *layer, GContext *ctx) {
   GColor ink = sw ? th->block_ink : th->panel_ink;
   fill(ctx, b, panel);
   int right = b.size.w - MARGIN;  // first column past the content
+
+  // black & white: a 1px line where the panel would melt into its neighbor
+  if (th->rule == RULE_TOP) {
+    fill(ctx, GRect(0, 0, b.size.w, 1), ink);
+  } else if (th->rule == RULE_SPLIT) {
+    GRect me = layer_get_frame(layer), wx = layer_get_frame(s_mod[MOD_WX]);
+    int x = wx.origin.x < me.origin.x ? 0 : b.size.w - 1;
+    fill(ctx, GRect(x, WX_CODE_H, 1, b.size.h - WX_CODE_H), ink);
+  }
 
   // leader, right to left: a corner tab in the top right, a 45 degree tick,
   // then a dotted-to-solid rule that ends in a cross and a plus

@@ -1,7 +1,7 @@
 {
   "name": "trs35",
   "author": "northster",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "keywords": [
     "watchface",
@@ -20,7 +20,9 @@
     "enableMultiJS": true,
     "projectType": "native",
     "targetPlatforms": [
-      "basalt"
+      "basalt",
+      "diorite",
+      "flint"
     ],
     "watchapp": {
       "watchface": true

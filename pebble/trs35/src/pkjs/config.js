@@ -21,10 +21,34 @@ var THEMES = [
   ['BLACK · WHITE · GREEN', 'Black field, white weather, green steps', [K, W, G, R]]
 ];
 
-var themeTable = THEMES.map(function(t) {
-  return '<div style="margin:6px 0">' + swatch(t[2]) +
-    ' <b>' + t[0] + '</b> <small>' + t[1] + '</small></div>';
-}).join('');
+// Black & white watches (Pebble 2 / 2 Duo), same order as theme.c.
+// Swatches: field, weather block, steps panel.
+var BW_THEMES = [
+  ['A PAPER', 'White field, black weather, white steps', [W, K, W]],
+  ['B PAPER SOLID', 'White field, black weather and steps', [W, K, K]],
+  ['C INK', 'Black field, white weather, black steps', [K, W, K]],
+  ['D INK SOLID', 'Black field, white weather and steps', [K, W, W]]
+];
+
+function table(list) {
+  return list.map(function(t) {
+    return '<div style="margin:6px 0">' + swatch(t[2]) +
+      ' <b>' + t[0] + '</b> <small>' + t[1] + '</small></div>';
+  }).join('');
+}
+
+function themeSelect(list, capability) {
+  return {
+    type: 'select',
+    messageKey: 'THEME',
+    label: '색 배치 / Colors (바탕 · 날씨 · 걸음)',
+    defaultValue: '0',
+    capabilities: [capability],
+    options: list.map(function(t, i) {
+      return { label: t[0], value: String(i) };
+    })
+  };
+}
 
 module.exports = [
   {
@@ -39,16 +63,11 @@ module.exports = [
     type: 'section',
     items: [
       { type: 'heading', defaultValue: '모양 / Look' },
-      {
-        type: 'select',
-        messageKey: 'THEME',
-        label: '색 배치 / Colors (바탕 · 날씨 · 걸음)',
-        defaultValue: '0',
-        options: THEMES.map(function(t, i) {
-          return { label: t[0], value: String(i) };
-        })
-      },
-      { type: 'text', defaultValue: themeTable },
+      // Clay shows only the pair matching the watch's screen
+      themeSelect(THEMES, 'COLOR'),
+      { type: 'text', defaultValue: table(THEMES), capabilities: ['COLOR'] },
+      themeSelect(BW_THEMES, 'BW'),
+      { type: 'text', defaultValue: table(BW_THEMES), capabilities: ['BW'] },
       {
         type: 'radiogroup',
         messageKey: 'LAYOUT',

@@ -1,6 +1,6 @@
-# TR-S 35 — Pebble Time 워치페이스
+# TR-S 35 — Pebble Time / Pebble 2 워치페이스
 
-Pebble Time(basalt, 144×168, 64색)용 워치페이스. 게임 Marathon(Bungie)의 "그래픽 리얼리즘"(색 블록 콜라주, 기하학 도형, 산업용 라벨)을 참고하되 Bungie의 로고·문구·폰트·그래픽은 쓰지 않았다. 도형은 모두 코드로 그리고, 숫자 폰트도 직접 만들었다.
+Pebble Time(basalt, 144×168, 64색)과 흑백 Pebble 2 · 2 Duo(diorite · flint, 144×168)용 워치페이스. 게임 Marathon(Bungie)의 "그래픽 리얼리즘"(색 블록 콜라주, 기하학 도형, 산업용 라벨)을 참고하되 Bungie의 로고·문구·폰트·그래픽은 쓰지 않았다. 도형은 모두 코드로 그리고, 숫자 폰트도 직접 만들었다.
 
 ![3차 시안과 구현](docs/screenshots/18-v1.4-barcode68-leader.png)
 
@@ -74,6 +74,23 @@ make demo
 | 4 | 흰 | 초록 | 검정 |
 | 5 | 검정 | 초록 | 흰 |
 | 6 | 검정 | 흰 | 초록 |
+
+#### 흑백 (Pebble 2 · 2 Duo)
+
+흑백 화면에는 회색과 빨강이 없어서 색 대신 이렇게 바꿨다. 같은 pbw 하나로 워치에 맞는 쪽이 자동으로 깔리고, 설정 화면에도 그 워치용 목록만 나온다.
+- 좌표, AM, 배터리 % 같은 보조 글자와 눈금은 본문과 같은 색
+- 체커는 본문 색 체커
+- 빈 배터리 칸은 바탕색으로 채움
+- 걸음 패널이 이웃과 같은 색이 되는 곳에 1px 선
+
+![흑백 4종 + SWAP](docs/screenshots/19-bw-flint.png)
+
+| # | 바탕 | 날씨 블록 | 걸음 패널 | 구분선 |
+|---|---|---|---|---|
+| A PAPER (기본) | 흰 | 검정 | 흰 | 패널 위 |
+| B PAPER SOLID | 흰 | 검정 | 검정 | 날씨와 패널 사이 |
+| C INK | 검정 | 흰 | 검정 | 패널 위 |
+| D INK SOLID | 검정 | 흰 | 흰 | 날씨와 패널 사이 |
 
 배치 프리셋 3개는 모듈 크기가 같고 위치만 다르다: STACK(기본) / SWAP(두 칸 좌우 교체) / INVERT(칸 위, 시계 아래).
 
@@ -177,6 +194,8 @@ pebble build && pebble install
 - [ ] 실제 화면에서 라임/민트 바탕이 너무 바래 보이지 않는지
 
 ## 부록: 이 저장소를 만든 클라우드 환경에서의 SDK 구성
+
+v1.5(흑백 추가)부터는 `sdk.repebble.com`을 허용해서 공식 SDK 4.44를 쓴다(`uv tool install pebble-tool`, `pebble sdk install latest`). 이 컨테이너에서는 pypkjs가 IPv6로 바인딩하다 실패해서, `pypkjs/runner/websocket.py`의 `WSGIServer(("", port)` 를 `("0.0.0.0", port)`로 고쳐서 에뮬레이터를 띄웠다. 아래는 v1.4까지의 구성이다.
 
 작업한 클라우드 환경은 `sdk.repebble.com`과 `api.open-meteo.com`이 네트워크 정책으로 막혀 있어서 공식 SDK 대신 다음처럼 구성했다. 일반 PC에서는 위의 `pebble sdk install latest`면 된다.
 
