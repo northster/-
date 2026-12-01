@@ -1,2 +1,3 @@
 # built watch apps are handed out, not committed
 *.pbw
+*.apk
