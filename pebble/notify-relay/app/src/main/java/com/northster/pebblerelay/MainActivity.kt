@@ -10,6 +10,8 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.PowerManager
 import android.provider.Settings
 import android.widget.Switch
@@ -46,7 +48,13 @@ class MainActivity : Activity() {
         }
         root.button("테스트 알림 보내기") {
             if (!canPostNotifications()) toast("먼저 알림 표시 권한을 허용하세요")
-            else { Relayer(this).postTest(); toast("테스트 알림을 보냈습니다") }
+            else {
+                // The Pebble app drops notifications while the phone screen is on and
+                // unlocked (unless "always send" is on), so give time to lock the phone.
+                toast("5초 뒤에 보냅니다. 지금 화면을 끄세요")
+                val app = applicationContext
+                Handler(Looper.getMainLooper()).postDelayed({ Relayer(app).postTest() }, 5000)
+            }
         }
         root.button("진단 로그 보기") { startActivity(Intent(this, LogActivity::class.java)) }
         root.button("설정 · 규칙") { startActivity(Intent(this, RulesActivity::class.java)) }
