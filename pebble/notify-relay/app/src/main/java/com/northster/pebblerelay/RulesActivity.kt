@@ -26,18 +26,24 @@ class RulesActivity : Activity() {
 
         root.heading("복사본 알림 중요도")
         root.label(
-            "• 낮음(권장): 휴대폰에서는 소리 없이 조용히 표시되고, Pebble 앱이 워치로 보냅니다.\n" +
+            "• 최소(권장): 휴대폰에서는 소리도, 상태 표시줄 아이콘도 없이 알림창 맨 아래 '무음 알림'에 접혀 있고, " +
+                "Pebble 앱이 워치로 보냅니다. 복사본을 휴대폰에서 아예 없앨 수는 없습니다: Pebble 앱은 휴대폰에 " +
+                "떠 있는 알림만 읽고, 지우면 워치에서도 지웁니다.\n" +
+                "• 낮음: 소리 없이, 상태 표시줄 아이콘과 함께 표시됩니다.\n" +
                 "• 기본: Pebble 앱이 '낮음' 알림을 워치로 보내지 않는 경우에 선택하세요. " +
                 "대신 휴대폰이 원래 알림과 복사본으로 두 번 울릴 수 있습니다(시스템 설정에서 이 앱의 " +
                 "'워치로 보낼 알림 (기본 중요도)' 채널 소리를 끄면 다시 '낮음'이 되니 주의).",
             13f,
         )
         val group = RadioGroup(this)
+        val min = RadioButton(this).apply { text = "최소 (휴대폰에서 거의 안 보임)"; id = View.generateViewId() }
         val low = RadioButton(this).apply { text = "낮음 (휴대폰은 조용히)"; id = View.generateViewId() }
         val def = RadioButton(this).apply { text = "기본 (Pebble 앱이 낮음을 무시할 때)"; id = View.generateViewId() }
-        group.addView(low); group.addView(def)
-        group.check(if (prefs.relayAlerting) def.id else low.id)
-        group.setOnCheckedChangeListener { _, checked -> prefs.relayAlerting = checked == def.id }
+        group.addView(min); group.addView(low); group.addView(def)
+        group.check(when (prefs.relayLevel) { Prefs.LEVEL_DEFAULT -> def.id; Prefs.LEVEL_LOW -> low.id; else -> min.id })
+        group.setOnCheckedChangeListener { _, checked ->
+            prefs.relayLevel = when (checked) { def.id -> Prefs.LEVEL_DEFAULT; low.id -> Prefs.LEVEL_LOW; else -> Prefs.LEVEL_MIN }
+        }
         root.addView(group)
 
         root.heading("감시할 앱 (패키지 이름)")

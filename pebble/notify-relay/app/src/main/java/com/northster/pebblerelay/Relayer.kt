@@ -19,6 +19,13 @@ class Relayer(private val context: Context) {
 
     fun ensureChannels() {
         nm.createNotificationChannel(
+            NotificationChannel(CHANNEL_MIN, "워치로 보낼 알림 (최소)", NotificationManager.IMPORTANCE_MIN).apply {
+                description = "카카오톡 알림의 복사본. 휴대폰에서는 상태 표시줄 아이콘도 없이 알림창 맨 아래 접힌 곳에만 있고, " +
+                    "Pebble 앱이 워치로 보냅니다."
+                setShowBadge(false)
+            }
+        )
+        nm.createNotificationChannel(
             NotificationChannel(CHANNEL_LOW, "워치로 보낼 알림", NotificationManager.IMPORTANCE_LOW).apply {
                 description = "카카오톡 알림의 복사본. 휴대폰에서는 소리 없이 표시되고 Pebble 앱이 워치로 보냅니다."
                 setShowBadge(false)
@@ -32,7 +39,11 @@ class Relayer(private val context: Context) {
         )
     }
 
-    private fun channelId() = if (Prefs(context).relayAlerting) CHANNEL_DEFAULT else CHANNEL_LOW
+    private fun channelId() = when (Prefs(context).relayLevel) {
+        Prefs.LEVEL_DEFAULT -> CHANNEL_DEFAULT
+        Prefs.LEVEL_LOW -> CHANNEL_LOW
+        else -> CHANNEL_MIN
+    }
 
     /** Whether a relay copy for [originalKey] is currently showing. */
     fun hasCopy(originalKey: String): Boolean = try {
@@ -167,6 +178,7 @@ class Relayer(private val context: Context) {
     }
 
     companion object {
+        const val CHANNEL_MIN = "relay_min"
         const val CHANNEL_LOW = "relay"
         const val CHANNEL_DEFAULT = "relay_default"
         const val NOTIFICATION_ID = 1

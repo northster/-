@@ -77,7 +77,7 @@ class LogActivity : Activity() {
     private fun header(): String {
         val r = prefs.rules()
         return "페블 알림 중계 진단 로그 (Android ${Build.VERSION.RELEASE}, SDK ${Build.VERSION.SDK_INT}, ${Build.MANUFACTURER} ${Build.MODEL})\n" +
-            "중계=${r.enabled} 복사본중요도=${if (prefs.relayAlerting) "DEFAULT" else "LOW"} " +
+            "중계=${r.enabled} 복사본중요도=${when (prefs.relayLevel) { Prefs.LEVEL_DEFAULT -> "DEFAULT"; Prefs.LEVEL_LOW -> "LOW"; else -> "MIN" }} " +
             "감시=${prefs.watchedPackages} 차단대화방=${r.blockedTitles} 채널규칙=${r.channelRules}"
     }
 

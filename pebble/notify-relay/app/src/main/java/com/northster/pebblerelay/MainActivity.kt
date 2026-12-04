@@ -99,7 +99,7 @@ class MainActivity : Activity() {
         val pm = getSystemService(PowerManager::class.java)
         lines += if (pm.isIgnoringBatteryOptimizations(packageName)) "✔ 배터리 최적화: 제외됨" else "· 배터리 최적화: 적용 중 (아래 안내 참고)"
         lines += "감시 중인 앱: " + prefs.watchedPackages.joinToString(", ")
-        lines += "복사본 중요도: " + if (prefs.relayAlerting) "기본" else "낮음"
+        lines += "복사본 중요도: " + when (prefs.relayLevel) { Prefs.LEVEL_DEFAULT -> "기본"; Prefs.LEVEL_LOW -> "낮음"; else -> "최소" }
         status.text = lines.joinToString("\n")
     }
 

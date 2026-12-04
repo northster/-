@@ -13,10 +13,15 @@ class Prefs(context: Context) {
         get() = sp.getBoolean(K_ENABLED, true)
         set(v) = sp.edit().putBoolean(K_ENABLED, v).apply()
 
-    /** true = relay channel importance DEFAULT, false = LOW. */
-    var relayAlerting: Boolean
-        get() = sp.getBoolean(K_RELAY_DEFAULT, false)
-        set(v) = sp.edit().putBoolean(K_RELAY_DEFAULT, v).apply()
+    /** Importance of the relay copies: LEVEL_MIN (default), LEVEL_LOW or LEVEL_DEFAULT. */
+    var relayLevel: Int
+        get() = when {
+            sp.contains(K_RELAY_LEVEL) -> sp.getInt(K_RELAY_LEVEL, LEVEL_MIN)
+            // 0.1.0/0.1.1 stored a boolean: true meant DEFAULT, false LOW
+            sp.contains(K_RELAY_DEFAULT) -> if (sp.getBoolean(K_RELAY_DEFAULT, false)) LEVEL_DEFAULT else LEVEL_LOW
+            else -> LEVEL_MIN
+        }
+        set(v) = sp.edit().putInt(K_RELAY_LEVEL, v).remove(K_RELAY_DEFAULT).apply()
 
     var watchedPackages: List<String>
         get() = splitLines(sp.getString(K_PACKAGES, null) ?: DEFAULT_PACKAGE).ifEmpty { listOf(DEFAULT_PACKAGE) }
@@ -61,7 +66,11 @@ class Prefs(context: Context) {
     companion object {
         const val DEFAULT_PACKAGE = "com.kakao.talk"
         private const val K_ENABLED = "enabled"
+        const val LEVEL_MIN = 0
+        const val LEVEL_LOW = 1
+        const val LEVEL_DEFAULT = 2
         private const val K_RELAY_DEFAULT = "relay_importance_default"
+        private const val K_RELAY_LEVEL = "relay_level"
         private const val K_PACKAGES = "watched_packages"
         private const val K_TITLES = "blocked_titles"
         private const val K_CHANNEL_RULES = "channel_rules"
