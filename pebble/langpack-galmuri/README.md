@@ -12,9 +12,11 @@
 |---|---|---|
 | 14 | Galmuri9 10px | Galmuri11 Bold 12px |
 | 18 | Galmuri11 12px | Galmuri11 Bold 12px |
-| 24 | Galmuri14 15px | Galmuri14 + 오른쪽 1px 겹침(픽셀 굵게) 15px |
-| 28 | Galmuri11 24px (2배) | Galmuri11 Bold 24px |
-| 36 | Galmuri11 36px (3배) | Galmuri11 Bold 36px (lite는 28과 공유) |
+| 24 | Galmuri14 15px | 일반과 같음 |
+| 28 | Galmuri11 24px (2배) | 일반과 같음 |
+| 36 | Galmuri11 36px (3배) | 일반과 같음 (lite는 28과 공유) |
+
+굵은 글꼴은 12px용으로 그려진 Galmuri11 Bold만 쓴다. 1px 겹친 픽셀 굵게나 2·3배로 키운 Bold는 한글 획이 뭉개져서 읽기 힘들어 큰 자리의 굵게는 일반체로 둔다.
 
 나머지 글꼴 자리(Bitham, Roboto, Leco 등)는 원래 팩과 같은 Gothic 자리를 공유한다.
 
@@ -38,4 +40,4 @@ python3 build_galmuri.py <원래 full.pbl> pebbleos-translations/tools package/d
 python3 check_pack.py out/ko_KR-galmuri.pbl out/check.png   # CRC 확인 + 팩에서 직접 그려보기
 ```
 
-`pebbleos-translations`의 `fontgen.py`와 `pack_format.py`(Core Devices, Apache-2.0)로 글꼴과 팩을 만든다. full은 약 6.6MB, lite는 약 3.5MB.
+`pebbleos-translations`의 `fontgen.py`와 `pack_format.py`(Core Devices, Apache-2.0)로 글꼴과 팩을 만든다. full은 약 3.6MB, lite는 약 2.0MB.
